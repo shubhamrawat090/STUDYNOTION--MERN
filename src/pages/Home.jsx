@@ -47,10 +47,10 @@ function Home() {
         {/* CTA Buttons */}
         <div className="mt-8 flex flex-row gap-7">
           <CTAButton active={true} linkto={"/signup"}>
-            Learn More
+            Sign Up
           </CTAButton>
           <CTAButton active={false} linkto={"/login"}>
-            Book a Demo
+            Log In
           </CTAButton>
         </div>
 
@@ -182,7 +182,7 @@ function Home() {
         <InstructorSection />
 
         {/* Reviws from Other Learner */}
-        <h1 className="text-center text-4xl font-semibold mt-8">
+        <h1 className="mt-8 text-center text-4xl font-semibold">
           Reviews from other learners
         </h1>
         <ReviewSlider />
