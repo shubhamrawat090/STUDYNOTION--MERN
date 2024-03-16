@@ -105,7 +105,7 @@ export function deleteProfile(token, navigate) {
       dispatch(logout(navigate))
     } catch (error) {
       console.log("DELETE_PROFILE_API API ERROR............", error)
-      toast.error("Could Not Delete Profile")
+      toast.error(error.response.data.message)
     }
     toast.dismiss(toastId)
   }

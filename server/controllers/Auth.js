@@ -231,6 +231,14 @@ exports.changePassword = async (req, res) => {
     // Get user data from req.user
     const userDetails = await User.findById(req.user.id)
 
+    if (userDetails.email === "guest@gmail.com") {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Please don't try to change the password for the Guest Account 🥹",
+      })
+    }
+
     // Get old password, new password, and confirm new password from req.body
     const { oldPassword, newPassword } = req.body
 

@@ -12,6 +12,15 @@ exports.resetPasswordToken = async (req, res) => {
         message: `This Email: ${email} is not Registered With Us Enter a Valid Email `,
       })
     }
+
+    if (user.email === "guest@gmail.com") {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Please don't try to reset the password for the Guest Account 🥹",
+      })
+    }
+
     const token = crypto.randomBytes(20).toString("hex")
 
     const updatedDetails = await User.findOneAndUpdate(
@@ -64,6 +73,15 @@ exports.resetPassword = async (req, res) => {
         message: "Token is Invalid",
       })
     }
+
+    if (userDetails.email === "guest@gmail.com") {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Please don't try to reset the password for the Guest Account 🥹",
+      })
+    }
+
     if (!(userDetails.resetPasswordExpires > Date.now())) {
       return res.status(403).json({
         success: false,

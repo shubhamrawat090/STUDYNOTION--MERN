@@ -135,7 +135,7 @@ export function getPasswordResetToken(email, setEmailSent) {
       setEmailSent(true)
     } catch (error) {
       console.log("RESETPASSTOKEN ERROR............", error)
-      toast.error("Failed To Send Reset Email")
+      toast.error(error.response.data.message)
     }
     toast.dismiss(toastId)
     dispatch(setLoading(false))
@@ -163,7 +163,7 @@ export function resetPassword(password, confirmPassword, token, navigate) {
       navigate("/login")
     } catch (error) {
       console.log("RESETPASSWORD ERROR............", error)
-      toast.error("Failed To Reset Password")
+      toast.error(error.response.data.message)
     }
     toast.dismiss(toastId)
     dispatch(setLoading(false))

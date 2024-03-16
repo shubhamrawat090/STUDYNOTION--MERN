@@ -68,6 +68,14 @@ exports.deleteAccount = async (req, res) => {
         message: "User not found",
       })
     }
+
+    if (user.email === "guest@gmail.com") {
+      return res.status(400).json({
+        success: false,
+        message: "Please don't try to delete the Guest Account 🥹",
+      })
+    }
+
     // Delete Assosiated Profile with the User
     await Profile.findByIdAndDelete({
       _id: new mongoose.Types.ObjectId(user.additionalDetails),
