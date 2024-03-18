@@ -1,6 +1,8 @@
 # STUDYNOTION---frontend---backend
 ## Test Card for Indian Payments
 
+### TIP: Only the VISA Indian Card is working for test payments. You can put any random OTP there in the verification and it works.
+
 | Card Network | Card Number          | CVV       | Expiry Date   |
 |--------------|----------------------|-----------|---------------|
 | Mastercard   | 5267 3181 8797 5449  | Random CVV| Any future date |
