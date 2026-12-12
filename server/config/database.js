@@ -1,19 +1,17 @@
-const mongoose = require("mongoose")
-require("dotenv").config()
 
-const { MONGODB_URL } = process.env
+const mongoose = require("mongoose");
 
 exports.connect = async () => {
   try {
-    await mongoose.connect(MONGODB_URL, {
-      useNewUrlparser: true,
-      useUnifiedTopology: true,
-    })
+    if (!process.env.MONGODB_URL) {
+      throw new Error("MONGODB_URL is not configured");
+    }
 
-    console.log(`DB Connection Success`)
-  } catch (err) {
-    console.log(`DB Connection Failed`)
-    console.log(err)
-    process.exit(1)
+    await mongoose.connect(process.env.MONGODB_URL);
+
+    console.log("DB Connection Success");
+  } catch (error) {
+    console.error("DB Connection Failed:", error.message);
+    throw error;
   }
-}
+};
